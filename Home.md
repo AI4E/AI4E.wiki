@@ -4,9 +4,9 @@ The library extends Asp.Net Core with functionality needed in medium to larger s
 
 ## Messaging pattern
 A major project goal is to decouple applications services, that are needed to support the domain, from architectural and infrastructural code, like controllers, views, databases, etc. Therefore a flexible pattern has evolved, named "messaging pattern" in the project. All interactions of several actors (like method calls) are replaced by invocing the messaging system with one of several types of messages. Although there is no special meaning of the different message types to the system, it established to be good practice to use one of the three types.
-* Commands - Indicates that an action of a specified type shall be invoced. Normally there is no result.
-* Queries - Queries a set of data matching the query criteria.
-* Events - Notifies that an event happend in the system. Normally there is no result.
+* **Commands**<br>Indicates that an action of a specified type shall be invoced. Normally there is no result.
+* **Queries**<br>Queries a set of data matching the query criteria.
+* **Events**<br>Notifies that an event happend in the system. Normally there is no result.
 
 ## Storage
 Traditionally, enterprise applications used large SQL-databases with ORMs like EntityFramework(Core) or NHibernate to support object-relational mapping. With the advent of No-SQL databases, like document-stores, key-value-stores, etc. and technices, that allow us to focus more on our model than building a data-centric application, like event-sourcing, we can go another route. The project introduces two storage mechanisms that are used in combination to support a rich features application model.
