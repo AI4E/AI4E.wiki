@@ -1,6 +1,7 @@
 * [Home](https://github.com/AI4E/AI4E/wiki)
 * [Messaging](https://github.com/AI4E/AI4E/wiki/Messaging)
    * Message types
+   * Dispatch results
    * Message dispatch
    * Message handlers
    * Message processors
@@ -17,6 +18,9 @@
    * Domain events
    * Own layer supertypes
 * Modules
+   * Messaging extension
+   * Virtual end-points
+   * Routing
    * Http dispatch
    * View extensions
    * Module host
