@@ -22,13 +22,12 @@ public interface IMessageDispatcher
         IContextualProvider<IMessageHandler<TMessage>> messageHandlerProvider);
 }
 ````
-## Dispatching a message
 For dispatching a message, on of the two 'DispatchAsync' methods or one of the several convenience exensions methods can be called. Other than the message, the dispatcher receives an instance of type 'DispatchValueDictionary' and a boolean parameter.
 
-### Dispatch values
+## Dispatch values
 The 'DispatchValueDictionary' is simply a key-value list that stores meta information about the message or the dispatch that can be accessed in either the message handler and the message processors (see [TODO: Add link]).
 
-### Point-to-point
+## Point-to-point
 If the publish parameter is set to true, the dispatcher does a point-to-point dispatch. This is the default case when using the extension methods. For a single message type, multiple handlers can be registered. When this is the case, the dispatcher uses the **latest handler**. This is the handler that was registered at last with the condition that is was not registeres before. This means if a handler is registered twice, it will not change its position in the priority list. Of no handler is available for the specified type of message, the dispatcher tries to find a handler of the message's base type, repeating the logic described. If no handler is present in the complete type hierarchy, this is a failure and a 'DispatchFailureDispatchResult' is returned.
 
 ### Publish-subscribe
