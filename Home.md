@@ -68,6 +68,8 @@ public async Task<IActionResult> AddProduct(AddProductToCartModel model)
     {
          return RedirectToAction("Index", new { id = model.Id});
     }
+
+    return null;
 }
 
 public sealed class CartCommandHandler : MessageHandler<Cart>
@@ -76,10 +78,10 @@ public sealed class CartCommandHandler : MessageHandler<Cart>
 
     public async Task<IDispatchResult> Handle(
         CartAddProductCommand command, 
-        [FromServices] IEntityStore<Guid, DomainEvent, AggregateRoot> entityStore)
+        [FromServices] IReferenceResolver referenceResolver)
     {
         var cart = Entity;
-        var product = await entityStore.GetByIdAsync<Product>(command.ProductId);
+        var product = await referenceResolver.ResolveAsync<Product>(command.ProductId);
         
         if(product is null)
         {
