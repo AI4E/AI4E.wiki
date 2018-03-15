@@ -1,6 +1,6 @@
 * [Home](https://github.com/AI4E/AI4E/wiki)
 * [Messaging](https://github.com/AI4E/AI4E/wiki/Messaging)
-   * Message types
+   * [Message types](https://github.com/AI4E/AI4E/wiki/Message-types)
    * Dispatch results
    * Message dispatch
    * Message handlers
