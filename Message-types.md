@@ -7,7 +7,7 @@ Although it is not obligatory to use specific types of messages, it turns out to
 * Commands
 * Queries
 * Events
-* View extension
+* View extensions
 * Http-dispatch-messages
 
 ## Commands
