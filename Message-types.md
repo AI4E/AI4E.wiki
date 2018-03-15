@@ -18,7 +18,7 @@ To declare a command message, create a public class that describes the action th
 For example, to perform an action to rename a user (ignoring concurrency conflicts), a possible command implementation can look like the following. 
 ````
 // Commands should be sealed to ensure immutablility
-// Commands should descripe the to be performed action and be suffixed with 'Command'
+// Commands should describe the to be performed action and be suffixed with 'Command'
 public sealed class UserRenameCommand 
 {
     // Command should be serializable, so the constructor parameters names 
