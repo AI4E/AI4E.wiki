@@ -61,7 +61,7 @@ public abstract class Command : Command<Guid>
 ````
 
 ## Queries
-Queries are used to retrieve data of a specified type and with specified query criteria. The query handler sends a successful dispatch result that contains the queried data or a non-successful dispatch result. If a single item is queried and nothing is found, a not-found dispatch result shall be returned. When multiple results are possible, an emtpy result collection shall be returned. A query is dispatch [point-to-point](https://github.com/AI4E/AI4E/wiki/Messaging#point-to-point)  usually.
+Queries are used to retrieve data of a specified type and with specified query criteria. The query handler sends a successful dispatch result that contains the queried data or a non-successful dispatch result. If a single item is queried and nothing is found, a not-found dispatch result shall be returned. When multiple results are possible, an emtpy result collection shall be returned. A query is dispatched [point-to-point](https://github.com/AI4E/AI4E/wiki/Messaging#point-to-point) usually.
 
 ### Define a query
 To declare a query, create a public class. The types name should reflect the type of data beeing queried and the query semantic. It should be suffixed by 'Query' to uniquely identify the type as query. The type should be immutable and serializable. Here the same constraints, as for commands apply. To query all users that have a name ending in a specific string, a query could look like in the following example.
