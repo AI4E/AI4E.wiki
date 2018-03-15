@@ -14,7 +14,7 @@ Although it is not obligatory to use specific types of messages, it turns out to
 Commands indicate that a specific action shall be perfomed by the message handler. The action is specified by the message type, while the message itself can specify argument for the action. In general providing a result is possible while disregarded. Commands are send point-to-point normally.
 
 ### Declaring a command
-To declare a command message, create a public class that describes the action that shall be performed. It is good practice to suffix the type with 'Command' to clearly identify the type as command. The class shall be immutable to prevent a concurency conflict and should only contain the information needed to perform the specific action. A command is not responsible for validating the data that it contains. This is the job of the command handler.
+To declare a command message, create a public class with a name that describes the action that shall be performed. It is good practice to suffix the type with 'Command' to clearly identify the type as command. The class shall be immutable to prevent a concurency conflict and should only contain the information needed to perform the specific action. A command is not responsible for validating the data that it contains. This is the job of the command handler.
 For example, to perform an action to rename a user (ignoring concurrency conflicts), a possible command implementation can look like the following. 
 ````
 // Commands should be sealed to ensure immutablility
@@ -25,6 +25,7 @@ public sealed class UserRenameCommand
     // must match the property names (ignoring case)
     public UserRenameCommand(int userId, string userName)
     {
+        // Do not shield for possibly invalid values here.
         UserId = userId;
         UserName = userName;
     }
@@ -60,8 +61,27 @@ public abstract class Command : Command<Guid>
 ````
 
 ## Queries
-Queries are used to retrieve a value of a specified type and with specified query criteria.
-**TODO**
+Queries are used to retrieve data of a specified type and with specified query criteria. The query handler sends a successful dispatch result that contains the queried data or a non-successful dispatch result. If a single item is queried and nothing is found, a not-found dispatch result shall be returned. When multiple results are possible, an emtpy result collection shall be returned. A query is dispatch point-to-point usually.
+
+### Define a query
+To declare a query, create a public class. The types name should reflect the type of data beeing queried and the query semantic. It should be suffixed by 'Query' to uniquely identify the type as query. The type should be immutable and serializable. Here the same constraints, as for commands apply. To query all users that have a name ending in a specific string, a query could look like in the following example.
+````
+public sealed class UsersByNameEndingInStringQuery
+{
+    public UsersByNameEndingInStringQuery(string literal)
+    {
+        Literal = literal;
+    }
+
+    public string Literal { get; }
+}
+````
+### Predefined queries
+To ease development and reducing code to write, AI4E introduces some basic, reusable queries in combination with extensions for the dispatcher in order to dispatch these queries easily.
+
+The `Query<T>` type is used to query a single datum of type `T` or a set of data (use `Query<IEnumerable<T>>`) without constraints. 
+The `ByIdQuery<T>` type can be used to query a single datum of type `T` by specifying its id. This is used to query read models of entities. 
+** TODO: Describe other predef. queries and diaspatcher extensions **
 
 ## Events
 Events, formally event messages, are a natural way to inform other parts of the system about the occurancy of a spcifies event in a subset of the system. For example, the command handler can issue an event message that informs others than the command sender, that a specific action in the system was invoked and executed. Events are published in general to allow mutliple handlers to be informed about the event. 
