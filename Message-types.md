@@ -17,7 +17,7 @@ Commands indicate that a specific action shall be perfomed by the message handle
 To declare a command message, create a public class with a name that describes the action that shall be performed. It is good practice to suffix the type with 'Command' to clearly identify the type as command. The class shall be immutable to prevent a concurency conflict and should only contain the information needed to perform the specific action. A command is not responsible for validating the data that it contains. This is the job of the command handler.
 For example, to perform an action to rename a user (ignoring concurrency conflicts), a possible command implementation can look like the following. 
 ````
-// Commands should be sealed to ensure immutablility
+// Commands should be sealed to ensure immutability
 // Commands should describe the to be performed action and be suffixed with 'Command'
 public sealed class UserRenameCommand 
 {
