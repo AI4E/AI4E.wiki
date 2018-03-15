@@ -54,7 +54,8 @@ public abstract class Command<TId>
 
 public abstract class Command : Command<Guid>
 {
-    protected Command(Guid id, Guid concurrencyToken) : base(id, concurrencyToken) { }
+    protected Command(Guid id, Guid concurrencyToken) : base(id, concurrencyToken) 
+    { }
 }
 ````
 
