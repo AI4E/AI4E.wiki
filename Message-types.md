@@ -91,5 +91,5 @@ Events, formally event messages, are a natural way to inform other parts of the 
 **TODO**
 
 ## Http-dispatch messages
-Http-dispatch messages are used to forward complete http-request to a module. These types of messages are used internally by the module system to implement the necessary functionality for modules to host own websites that are not known by the module host a priori.
-The system of forwarding http-dispatches is further described in [TODO: Insert link]
+Http-dispatch messages are used to forward complete HTTP-requests to a module. These types of message are used internally by the module system to implement the necessary functionality for modules to host own websites that are not known by the module host a priori.
+The system of forwarding HTTP-requests is further described in [TODO: Insert link]
