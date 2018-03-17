@@ -15,7 +15,7 @@ Traditionally, enterprise applications used large SQL-databases with ORMs like E
 The entity store is used to store and load whole aggregates of entities. It therefore supports four different operations.
 * Store an aggregate
 * Delete an aggregate (This is currently unimplemented)
-* Get all aggregates of a specified type (This is currently unimplemented)
+* Get all aggregates of a specified type
 * Get a single aggregate by its type and id
 
 With the exception of retrieving an aggregate by its type and id, the entity store does not support querying at all. Therefore it is possible to use liteweight (No-SQL-) databases as backing store.
