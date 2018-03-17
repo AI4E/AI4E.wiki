@@ -14,14 +14,14 @@ The following type should give an idea of how a message handler type has to be d
 [MessageHandler]
 public sealed class UserCommandHandler : MessageHandler
 {
-   private readonly IUserStore _userStore;
+    private readonly IUserStore _userStore;
 
-   public UserCommansHandler(IUserStore userStore)
-   {
-       _userStore = userStore;
-   }
+    public UserCommansHandler(IUserStore userStore)
+    {
+        _userStore = userStore;
+    }
 
-   [ ... ]
+    [ ... ]
 }
 ````
 
@@ -32,9 +32,14 @@ An example for a handling method to handle a message of type `UserCreateCommand`
 ````
 public sealed class UserCommandHandler : MessageHandler
 {
-    [ ... ]
+    private readonly IUserStore _userStore;
 
-    public void Handle(UserCreateCommandmessage)
+    public UserCommandHandler(IUserStore userStore)
+    {
+        _userStore = userStore;
+    }
+
+    public void Handle(UserCreateCommand message)
     {
         var user = new User(message.Id, message.UserName);
         _userStore.Store(user);
@@ -48,7 +53,12 @@ Its possible to define asynchronous handling methods instead of synchronous ones
 ````
 public sealed class UserCommandHandler : MessageHandler
 {
-    [ ... ]
+    private readonly IUserStore _userStore;
+
+    public UserCommansHandler(IUserStore userStore)
+    {
+        _userStore = userStore;
+    }
 
     public async Task HandleAsync(UserCreateCommand message)
     {
@@ -71,37 +81,48 @@ Each message handler returns an instance of type `IDispatchResult` either implic
 | IDispatchResult (Task<IDispatchResult) or a type convertable to IDispatchResult | no | The returned dispatch result |
 | IDispatchResult (Task<IDispatchResult) or a type convertable to IDispatchResult | yes | FailureDispatchResult including the exception message |
 
-To define the dispatch result explicitely, the handling method has to return `IDispatchResult`, an interface that derived from `IDispatchResult` or a type that implements `IDispatchResult`. In the case of an asynchronous handling method, any of these possiblities must be wrapped in a task object. The `MessageHandler` base type defines conventience methods that can be used to return dispatch results. The following example is another version to handle a `UserCreateCommand` message but with explicit exception handler logic.
+To define the dispatch result explicitely, the handling method has to return `IDispatchResult`, an interface that derived from `IDispatchResult` or a type that implements `IDispatchResult`. In the case of an asynchronous handling method, any of these possiblities must be wrapped in a task object. The `MessageHandler` base type defines conventience methods that can be used to return dispatch results. The following example is version to handle a `UserRenameCommand` message with explicit exception handler logic. Note however that this is verbose and its exactly the purpose of the stateful message handlers to prevent this.
 
  ````
 public sealed class UserCommandHandler : MessageHandler
 {
-    [ ... ]
+    private readonly IUserStore _userStore;
+
+    public UserCommansHandler(IUserStore userStore)
+    {
+        _userStore = userStore;
+    }
 
     public async Task HandleAsync(UserCreateCommand message)
     {
+        var user = new User(message.Id, message.UserName);
+        await _userStore.StoreAsync(user);
+    }
+
+    public async Task HandleAsync(UserRenameCommand message)
+    {
         User user;
+
+        // In practise use stateful message handlers.
         try
         {
-            user = new User(message.Id, message.UserName);
+            user = _userStore.LoadAsync<User>(message.Id);
         }
-        // This is not the way validation is done in practice and 
-        // is just here to give the idea of custom exception handling.
-        catch(ArgumentNullException) 
+        catch (EntityLoadFailure) 
         {
-            return ValidationFailed("UserName", "The user-name must be present.");
+            return EntityNotFound<User>(message.Id);
         }
 
-        // To simplify this, see message processors and stateful message handlers.
+        // In practise use stateful message handlers.
         try
         {
             await _userStore.StoreAsync(user);
         }
-        catch(UserAlreadPresentException)
+        catch (ConcurrencyException)
         {
-            return EntityAlreadyPresent<User>(message.Id);
+            return ConcurrencyIssue(;
         }
-        catch(Exception exc)
+        catch (Exception exc)
         {
             return Failure(exc);
         }
@@ -135,7 +156,7 @@ public sealed class UserCommandHandler : MessageHandler
 
             emailSender.SendSuccess(message.Id);
         }
-        catch(Exception exc)
+        catch (Exception exc)
         {
             // In practice its better to put email-sending in its own event handler.
             emailSender.SendFailure(message.Id, exc.Message); 
@@ -144,6 +165,9 @@ public sealed class UserCommandHandler : MessageHandler
     }
 }
 ```
+
+### Dispatch context
+** TODO **
 
 ## Stateful message handlers
 ** TODO **
