@@ -3,7 +3,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Message types](https://github.com/AI4E/AI4E/wiki/Message-types)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dispatch results<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Message dispatch<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Message handlers<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Message handlers](https://github.com/AI4E/AI4E/wiki/Message-handlers)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Message processors<br>
 **Application Architecture**<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CQRS<br>
