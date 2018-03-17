@@ -16,7 +16,7 @@ public sealed class UserCommandHandler : MessageHandler
 {
     private readonly IUserStore _userStore;
 
-    public UserCommansHandler(IUserStore userStore)
+    public UserCommandHandler(IUserStore userStore)
     {
         _userStore = userStore;
     }
@@ -55,7 +55,7 @@ public sealed class UserCommandHandler : MessageHandler
 {
     private readonly IUserStore _userStore;
 
-    public UserCommansHandler(IUserStore userStore)
+    public UserCommandHandler(IUserStore userStore)
     {
         _userStore = userStore;
     }
@@ -88,7 +88,7 @@ public sealed class UserCommandHandler : MessageHandler
 {
     private readonly IUserStore _userStore;
 
-    public UserCommansHandler(IUserStore userStore)
+    public UserCommandHandler(IUserStore userStore)
     {
         _userStore = userStore;
     }
