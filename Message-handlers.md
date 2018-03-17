@@ -16,7 +16,7 @@ public sealed class UserCommandHandler : MessageHandler
 {
    private readonly IUserStore _userStore;
 
-   public UserCommanHandler(IUserStore userStore)
+   public UserCommansHandler(IUserStore userStore)
    {
        _userStore = userStore;
    }
