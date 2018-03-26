@@ -1,7 +1,7 @@
 [**Home**](https://github.com/AI4E/AI4E/wiki)<br>
 [**Messaging**](https://github.com/AI4E/AI4E/wiki/Messaging)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Message types](https://github.com/AI4E/AI4E/wiki/Message-types)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dispatch results<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Dispatch result](https://github.com/AI4E/AI4E/wiki/Dispatch-result)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Message dispatch<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Message handlers](https://github.com/AI4E/AI4E/wiki/Message-handlers)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Message processors<br>
