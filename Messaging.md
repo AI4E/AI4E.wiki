@@ -22,19 +22,3 @@ If the publish parameter is set to true, the dispatcher does a point-to-point di
 
 ### Publish-subscribe
 To send a message to all registered handlers, set the publish parameter to true. The dispatcher will send the message not only to all handlers for the specified message type but also for the message's base types, down the type hierarchy to System.Object. The dispatch results of all handlers are aggregated and returned. If no handler is found on the scanned type hierarchy, this is a success and a 'SuccessDispatchResult' is returned.
-
-## Dispatch result
-Dispatching a message yields a dispatch result. This is of a type implementing IDispatchResult. 
-````
-public interface IDispatchResult
-{
-    bool IsSuccess { get; }
-
-    string Message { get; }
-}
-
-public interface IDispatchResult<TResult> : IDispatchResult
-{
-    TResult Result { get; }
-}
-````
