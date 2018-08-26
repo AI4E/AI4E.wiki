@@ -74,7 +74,7 @@ Each message handler returns an instance of type `IDispatchResult` either implic
 
 | Return type (async return type) | Exception occured | Dispatch result |
 | --- | --- | --- |
-|  void (Task) | no | SuccessDispatchResult |
+| void (Task) | no | SuccessDispatchResult |
 | void (Task) | yes | FailureDispatchResult including the exception message |
 | T (Task<T>) | no | SuccessDispatchResult<T> that contains the result |
 | T (Task<T>) | yes |  FailureDispatchResult including the exception message |
