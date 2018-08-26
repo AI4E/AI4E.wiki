@@ -49,7 +49,7 @@ public sealed class UserCommandHandler : MessageHandler
 ````
 
 ### Asynchronous handling methods
-Its possible to define asynchronous handling methods instead of synchronous ones. The same rules apply as for the synchronous methods, with the exception that the method must be named `HandleAsync` and must return an instance of `Task` or `Task<T>`. The example above can be rewritten to use an async handling method like in the following.
+Its possible to define asynchronous handling methods instead of synchronous ones. The same rules apply as for the synchronous methods, with the exception that the method must be named `HandleAsync` and must return an instance of `Task` or `Task<T>`. The example above can be rewritten to use an async handling method like in the following snippet.
 ````
 public sealed class UserCommandHandler : MessageHandler
 {
@@ -81,7 +81,7 @@ Each message handler returns an instance of type `IDispatchResult` either implic
 | IDispatchResult (Task&lt;IDispatchResult&gt;) or a type convertible to IDispatchResult | no | The returned dispatch result |
 | IDispatchResult (Task&lt;IDispatchResult&gt;) or a type convertible to IDispatchResult | yes | FailureDispatchResult including the exception message |
 
-To define the dispatch result explicitely, the handling method has to return `IDispatchResult`, an interface that derived from `IDispatchResult` or a type that implements `IDispatchResult`. In the case of an asynchronous handling method, any of these possiblities must be wrapped in a task object. The `MessageHandler` base type defines conventience methods that can be used to return dispatch results. The following example is version to handle a `UserRenameCommand` message with explicit exception handler logic. Note however that this is verbose and its exactly the purpose of the stateful message handlers to prevent this.
+To define the dispatch result explicitely, the handling method has to return `IDispatchResult`, an interface that derived from `IDispatchResult` or a type that implements `IDispatchResult`. In the case of an asynchronous handling method, any of these possiblities must be wrapped in a task object. The `MessageHandler` base type defines conventience methods that can be used to return dispatch results. The following example shows how to handle a `UserRenameCommand` message with explicit exception handler logic. Note however that this is verbose and it's exactly the purpose of the stateful message handlers to prevent this.
 
  ````
 public sealed class UserCommandHandler : MessageHandler
