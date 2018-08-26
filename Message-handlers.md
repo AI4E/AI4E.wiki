@@ -76,10 +76,10 @@ Each message handler returns an instance of type `IDispatchResult` either implic
 | --- | --- | --- |
 | void (Task) | no | SuccessDispatchResult |
 | void (Task) | yes | FailureDispatchResult including the exception message |
-| T (Task<T>) | no | SuccessDispatchResult<T> that contains the result |
-| T (Task<T>) | yes |  FailureDispatchResult including the exception message |
-| IDispatchResult (Task<IDispatchResult) or a type convertable to IDispatchResult | no | The returned dispatch result |
-| IDispatchResult (Task<IDispatchResult) or a type convertable to IDispatchResult | yes | FailureDispatchResult including the exception message |
+| T (Task&lt;T&gt;) | no | SuccessDispatchResult<T> that contains the result |
+| T (Task&lt;T&gt;) | yes |  FailureDispatchResult including the exception message |
+| IDispatchResult (Task&lt;IDispatchResult&gt;) or a type convertable to IDispatchResult | no | The returned dispatch result |
+| IDispatchResult (Task&lt;IDispatchResult&gt;) or a type convertable to IDispatchResult | yes | FailureDispatchResult including the exception message |
 
 To define the dispatch result explicitely, the handling method has to return `IDispatchResult`, an interface that derived from `IDispatchResult` or a type that implements `IDispatchResult`. In the case of an asynchronous handling method, any of these possiblities must be wrapped in a task object. The `MessageHandler` base type defines conventience methods that can be used to return dispatch results. The following example is version to handle a `UserRenameCommand` message with explicit exception handler logic. Note however that this is verbose and its exactly the purpose of the stateful message handlers to prevent this.
 
