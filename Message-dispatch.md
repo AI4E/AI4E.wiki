@@ -14,7 +14,7 @@ Although it is not obligatory to use specific types of messages, it turns out to
 * Http-dispatch-messages
 
 ### Commands
-Commands indicate that a specific action shall be perfomed by the message handler. The action is specified by the message type, while the message itself can specify argument for the action. In general providing a result is possible while disregarded. Commands are send [point-to-point](https://github.com/AI4E/AI4E/wiki/Messaging#point-to-point) normally.
+Commands indicate that a specific action shall be perfomed by the message handler. The action is specified by the message type, while the message itself can specify argument for the action. In general providing a result is possible while disregarded. Commands are send [point-to-point](#point-to-point) normally.
 
 #### Declaring a command
 To declare a command message, create a public class with a name that describes the action that shall be performed. It is good practice to suffix the type with 'Command' to clearly identify the type as command. The class shall be immutable to prevent a concurency conflict and should only contain the information needed to perform the specific action. A command is not responsible for validating the data that it contains. This is the job of the command handler.
@@ -64,7 +64,7 @@ public abstract class Command : Command<Guid>
 ````
 
 ### Queries
-Queries are used to retrieve data of a specified type and with specified query criteria. The query handler sends a successful dispatch result that contains the queried data or a non-successful dispatch result. If a single item is queried and nothing is found, a not-found dispatch result shall be returned. When multiple results are possible, an emtpy result collection shall be returned. A query is dispatched [point-to-point](https://github.com/AI4E/AI4E/wiki/Messaging#point-to-point) usually.
+Queries are used to retrieve data of a specified type and with specified query criteria. The query handler sends a successful dispatch result that contains the queried data or a non-successful dispatch result. If a single item is queried and nothing is found, a not-found dispatch result shall be returned. When multiple results are possible, an emtpy result collection shall be returned. A query is dispatched [point-to-point](#point-to-point) usually.
 
 #### Define a query
 To declare a query, create a public class. The types name should reflect the type of data beeing queried and the query semantic. It should be suffixed by 'Query' to uniquely identify the type as query. The type should be immutable and serializable. Here the same constraints, as for commands apply. To query all users that have a name ending in a specific string, a query could look like in the following example.
@@ -83,11 +83,11 @@ public sealed class UsersByNameEndingInStringQuery
 To ease development and reducing code to write, AI4E introduces some basic, reusable queries in combination with extensions for the dispatcher in order to dispatch these queries easily.
 
 The `Query<T>` type is used to query a single datum of type `T` or a set of data (use `Query<IEnumerable<T>>`) without constraints. 
-The `ByIdQuery<T>` type can be used to query a single datum of type `T` by specifying its id. This is used to query read models of entities. 
+The `ByIdQuery<T>` type can be used to query a single datum of type `T` by specifying its id. This is used to query read models of entities.  
 ** TODO: Describe other predef. queries and diaspatcher extensions **
 
 ### Events
-Events, formally event messages, are a natural way to inform other parts of the system about the occurancy of a spcifies event in a subset of the system. For example, the command handler can issue an event message that informs others than the command sender, that a specific action in the system was invoked and executed. Events are [published](https://github.com/AI4E/AI4E/wiki/Messaging#publish-subscribe) in general to allow multiple handlers to be informed about the event. 
+Events, formally event messages, are a natural way to inform other parts of the system about the occurancy of a spcifies event in a subset of the system. For example, the command handler can issue an event message that informs others than the command sender, that a specific action in the system was invoked and executed. Events are [published](#publish-subscribe) in general to allow multiple handlers to be informed about the event. 
 **TODO**
 
 ### View extension
@@ -98,6 +98,7 @@ Http-dispatch messages are used to forward complete HTTP-requests to a module. T
 The system of forwarding HTTP-requests is further described in [TODO: Insert link]  
 [TODO: Copied over from old docu -- Review this]  
 [TODO: Remove view extensions and http-dispatch messages? Http dispatch can be moved to modularity docu] 
+
 ## Message results and result data
 Dispatching a message yields a dispatch result. This dispatch result is of a type implementing `IDispatchResult`. 
 ````
@@ -115,6 +116,11 @@ public interface IDispatchResult<TResult> : IDispatchResult
 ````
 [TODO: Copied over from old docu -- Review this]
 ## Dispatch mode
+[TODO]
 ### Point to point
+If the publish parameter is set to true, the dispatcher does a point-to-point dispatch. This is the default case when using the extension methods. For a single message type, multiple handlers can be registered. When this is the case, the dispatcher uses the **latest handler**. This is the handler that was registered at last with the condition that is was not registeres before. This means if a handler is registered twice, it will not change its position in the priority list. Of no handler is available for the specified type of message, the dispatcher tries to find a handler of the message's base type, repeating the logic described. If no handler is present in the complete type hierarchy, this is a failure and a 'DispatchFailureDispatchResult' is returned.
+
 ### Publish-subscribe
+To send a message to all registered handlers, set the publish parameter to true. The dispatcher will send the message not only to all handlers for the specified message type but also for the message's base types, down the type hierarchy to System.Object. The dispatch results of all handlers are aggregated and returned. If no handler is found on the scanned type hierarchy, this is a success and a 'SuccessDispatchResult' is returned.
+
 ## Validation
